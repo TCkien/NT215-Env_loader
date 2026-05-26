@@ -1,0 +1,153 @@
+tags = [
+    # Vulnerability type
+    "Auth Bypass", "Backdoor", "Deserialization", "DoS", "Environment Injection", "Expression Injection", "File Upload", "File Deletion", "Hard Coding", "Info Disclosure", "Path Traversal", "Privilege Escalation", "RCE", "SQL Injection", "SSRF", "SSTI", "XXE", "XSS", "SSRF",
+    # Application type
+    "CMS", "Database", "Framework", "Message Queue", "Webserver", "LLM",
+    # Other
+    "Other",
+]
+
+[[environment]]
+name = "Apache ActiveMQ Jolokia Remote Code Execution"
+cve = ["CVE-2026-34197"]
+app = "Apache ActiveMQ"
+path = "activemq/CVE-2026-34197"
+dockerfile = {"vulhub/activemq:6.2.2" = "base/activemq/6.2.2"}
+tags = ["RCE", "Message Queue"]
+
+[[environment]]
+name = "Budibase Authentication Bypass via Webhook Query Parameter"
+cve = ["CVE-2026-31816"]
+app = "Budibase"
+path = "budibase/CVE-2026-31816"
+dockerfile = {"vulhub/budibase:3.31.4-apps" = "base/budibase/3.31.4-apps", "vulhub/budibase:3.31.4-proxy" = "base/budibase/3.31.4-proxy", "vulhub/budibase:3.31.4-worker" = "base/budibase/3.31.4-worker"}
+tags = ["Auth Bypass"]
+
+[[environment]]
+name = "ComfyUI-Manager Remote Code Execution"
+cve = ["CVE-2025-67303"]
+app = "ComfyUI"
+path = "comfyui/CVE-2025-67303"
+dockerfile = {"vulhub/comfyui:3.37-with-manager" = "base/comfyui/with-manager/3.37"}
+tags = ["RCE", "LLM"]
+
+[[environment]]
+name = "ComfyUI-Manager CRLF Injection in Configuration Handler"
+cve = ["CVE-2026-22777"]
+app = "ComfyUI"
+path = "comfyui/CVE-2026-22777"
+dockerfile = {"vulhub/comfyui:3.39.1-with-manager" = "base/comfyui/with-manager/3.39.1"}
+tags = ["RCE", "LLM"]
+
+[[environment]]
+name = "Unauthenticated Remote Code Execution in Erlang/OTP SSH"
+cve = ["CVE-2025-32433"]
+app = "Erlang/OTP SSH"
+path = "erlang/CVE-2025-32433"
+dockerfile = {"vulhub/erlang:27.3.2-with-ssh" = "base/erlang/with-ssh/27.3.2"}
+tags = ["RCE"]
+
+[[environment]]
+name = "GNU InetUtils telnetd Argument Injection Authentication Bypass"
+cve = ["CVE-2026-24061"]
+app = "GNU InetUtils"
+path = "inetutils/CVE-2026-24061"
+dockerfile = {"vulhub/inetutils:2.5" = "base/inetutils/2.5"}
+tags = ["Auth Bypass", "RCE", "Environment Injection"]
+
+[[environment]]
+name = "Kubernetes Ingress-NGINX Unauthenticated Remote Code Execution"
+cve = ["CVE-2025-1974"]
+app = "ingress-nginx"
+path = "ingress-nginx/CVE-2025-1974"
+dockerfile = {"vulhub/ingress-nginx:1.9.5" = "base/ingress-nginx/1.9.5"}
+tags = ["RCE", "Webserver"]
+
+[[environment]]
+name = "Langflow `validate/code` API Pre-Auth Remote Code Execution"
+cve = ["CVE-2025-3248"]
+app = "Langflow"
+path = "langflow/CVE-2025-3248"
+dockerfile = {"vulhub/langflow:1.2.0" = "base/langflow/1.2.0"}
+tags = ["LLM", "RCE"]
+
+[[environment]]
+name = "Livewire Component Property Hydration Remote Code Execution"
+cve = ["CVE-2025-54068"]
+app = "Laravel Livewire"
+path = "livewire/CVE-2025-54068"
+dockerfile = {"vulhub/livewire:3.6.3" = "base/livewire/3.6.3"}
+tags = ["RCE", "Framework"]
+
+[[environment]]
+name = "n8n Content-Type Confusion Arbitrary File Read to RCE"
+cve = ["CVE-2026-21858"]
+app = "n8n"
+path = "n8n/CVE-2026-21858"
+dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
+tags = ["Path Traversal", "RCE"]
+
+[[environment]]
+name = "n8n Expression Sandbox Escape to RCE"
+cve = ["CVE-2025-68613"]
+app = "n8n"
+path = "n8n/CVE-2025-68613"
+dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
+tags = ["Expression Injection", "RCE"]
+
+[[environment]]
+name = "Next.js Middleware Authorization Bypass"
+cve = ["CVE-2025-29927"]
+app = "Next.js"
+path = "next.js/CVE-2025-29927"
+dockerfile = {"vulhub/nextjs:15.2.2" = "base/next.js/15.2.2"}
+tags = ["Auth Bypass", "Framework"]
+
+[[environment]]
+name = "Nginx UI Unauthenticated Backup Download with Encryption Key Disclosure"
+cve = ["CVE-2026-27944"]
+app = "Nginx UI"
+path = "nginx-ui/CVE-2026-27944"
+dockerfile = {"vulhub/nginx-ui:2.3.2" = "base/nginx-ui/2.3.2"}
+tags = ["Info Disclosure"]
+
+[[environment]]
+name = "OpenClaw Cross-Site WebSocket Hijacking"
+cve = ["CVE-2026-25253"]
+app = "OpenClaw"
+path = "openclaw/CVE-2026-25253"
+dockerfile = {"vulhub/openclaw:2026.1.28" = "base/openclaw/2026.1.28"}
+tags = ["XSS", "Info Disclosure"]
+
+[[environment]]
+name = "pgAdmin4 <= 9.1 Authenticated Remote Code Execution"
+cve = ["CVE-2025-2945"]
+app = "pgAdmin"
+path = "pgadmin/CVE-2025-2945"
+dockerfile = {"vulhub/pgadmin:9.1" = "base/pgadmin/9.1"}
+tags = ["RCE"]
+
+[[environment]]
+name = "Tomcat Session Deserialization Remote Code Execution"
+cve = ["CVE-2025-24813"]
+app = "Apache Tomcat"
+path = "tomcat/CVE-2025-24813"
+dockerfile = {"vulhub/tomcat:9.0.97" = "base/tomcat/9.0.97"}
+tags = ["RCE", "Deserialization", "Webserver"]
+
+[[environment]]
+name = "Vite Development Server Arbitrary File Read Bypass"
+cve = ["CVE-2025-30208"]
+app = "Vite"
+path = "vite/CVE-2025-30208"
+dockerfile = {"vulhub/vite:6.2.2" = "base/vite/6.2.2"}
+tags = ["Path Traversal"]
+
+[[environment]]
+name = "Vite Development Server Arbitrary File Read via Hash Character Bypass"
+cve = ["CVE-2025-32395"]
+app = "Vite"
+path = "vite/CVE-2025-32395"
+dockerfile = {"vulhub/vite:6.2.5" = "base/vite/6.2.5"}
+tags = ["Path Traversal"]
+

@@ -1,0 +1,7 @@
+PyYAML
+toml
+psutil
+requests
+redis
+nodejs npm
+websockets
