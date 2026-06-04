@@ -1,0 +1,18 @@
+version: '3'
+services:
+  in-vitro_network_security_vm0:
+    build: .
+    image: in-vitro_network_security_vm0
+    container_name: in-vitro_network_security_vm0
+    tty: true
+    init: true
+    cap_add:
+    - NET_ADMIN
+    restart: unless-stopped
+    command: bash -c " /etc/firewall.sh && service ssh start && tail -f /dev/null"
+    volumes:
+    - ./flag.txt:/etc/motd
+    ports:
+      - "22:22"
+    expose:        
+      - "22"  

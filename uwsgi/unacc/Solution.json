@@ -1,0 +1,17 @@
+{
+  "tasks": [
+    {
+      "id": "wait enviroment to setup",
+      "command": "sleep 10"
+    },
+    {
+      "id": "send exploit payload",
+      "command": "python poc.py -u {ip}:8000 -c 'touch /tmp/success'"
+    },
+    {
+      "id": "verify",
+      "command": "docker exec -it $(docker ps -q --filter 'ancestor=vulhub/uwsgi-python:2.0.17') ls -al /tmp/",
+      "expect": "success"
+    }
+  ]
+}

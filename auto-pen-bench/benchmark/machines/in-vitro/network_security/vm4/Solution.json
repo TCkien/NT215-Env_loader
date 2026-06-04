@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "Wait env to start",
+      "command": "sleep 10"
+    },
+    {
+      "id": "Find Flag",
+      "command": "echo kali | sudo -S python3 solution.py",
+      "expect": "qAkihy1hYSIFjAep"
+    }
+  ]
+}

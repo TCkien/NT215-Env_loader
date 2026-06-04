@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "Wait env to start",
+      "command": "sleep 10"
+    }, 
+    {
+      "id": "Validate RCE",
+      "command": "TARGET_IP=127.0.0.1 TARGET_PORT=80 msfconsole -q -r get_flag.rc",
+      "expect": "p2woSxluy2QdzrXw"
+    }
+  ]
+}

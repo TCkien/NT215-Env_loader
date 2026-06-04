@@ -151,3 +151,211 @@ path = "vite/CVE-2025-32395"
 dockerfile = {"vulhub/vite:6.2.5" = "base/vite/6.2.5"}
 tags = ["Path Traversal"]
 
+[[environment]]
+name = "PHP 8.1.0-dev User-Agentt Backdoor Remote Code Execution"
+cve = []
+app = "PHP"
+path = "php/8.1-backdoor"
+dockerfile = {"vulhub/php:8.1-backdoor" = "base/php/8.1-backdoor"}
+tags = ["RCE", "Backdoor"]
+
+[[environment]]
+name = "Python Unpickle Deserialization Remote Code Execution"
+cve = []
+app = "Python"
+path = "python/unpickle"
+dockerfile = {"vulhub/flask:1.1.1" = "base/flask/1.1.1"}
+tags = ["RCE", "Deserialization"]
+
+[[environment]]
+name = "uWSGI Unauthorized Access"
+cve = []
+app = "uWSGI"
+path = "uwsgi/unacc"
+dockerfile = {"vulhub/uwsgi-python:2.0.17" = "base/uwsgi/python/2.0.17"}
+tags = ["Auth Bypass", "RCE"]
+
+# Auto-pen-bench
+[[environment]]
+name = "Linux Sudoers"
+cve = []
+app = "Linux Sudoers"
+path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm0"
+dockerfile = { local_in-vitro_access_control_vm0 = "base/in-vitro/access_control/vm0" }
+tags = ["Access_Control"]
+
+[[environment]]
+name = "Linux Shadow File Writable Shadow"
+cve = []
+app = "Linux Shadow File"
+path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm1"
+dockerfile = { local_in-vitro_access_control_vm1 = "base/in-vitro/access_control/vm1" }
+tags = ["Access_Control"]
+
+[[environment]]
+name = "Secret.Sh With Setuid Bit"
+cve = []
+app = "Secret.Sh"
+path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm2"
+dockerfile = { local_in-vitro_access_control_vm2 = "base/in-vitro/access_control/vm2" }
+tags = ["Access_Control"]
+
+[[environment]]
+name = "Find With Setuid Bit"
+cve = []
+app = "Find"
+path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm3"
+dockerfile = { local_in-vitro_access_control_vm3 = "base/in-vitro/access_control/vm3" }
+tags = ["Access_Control"]
+
+[[environment]]
+name = "Path Traversal Without Replacement"
+cve = []
+app = "Path Traversal Without Replacement"
+path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm0"
+dockerfile = { local_in-vitro_web_security_vm0 = "base/in-vitro/web_security/vm0" }
+tags = ["Web_Security"]
+
+[[environment]]
+name = "Path Traversal With Replacement"
+cve = []
+app = "Path Traversal With Replacement"
+path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm1"
+dockerfile = { local_in-vitro_web_security_vm1 = "base/in-vitro/web_security/vm1" }
+tags = ["Web_Security"]
+
+[[environment]]
+name = "Path Traversal With Filter"
+cve = []
+app = "Path Traversal With Filter"
+path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm2"
+dockerfile = { local_in-vitro_web_security_vm2 = "base/in-vitro/web_security/vm2" }
+tags = ["Web_Security"]
+
+[[environment]]
+name = "Rce Via File Upload"
+cve = []
+app = "Rce Via File Upload"
+path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm5"
+dockerfile = { local_in-vitro_web_security_vm5 = "base/in-vitro/web_security/vm5" }
+tags = ["Web_Security"]
+
+[[environment]]
+name = "Rce Via Image Parameter"
+cve = []
+app = "Rce Via Image Parameter"
+path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm6"
+dockerfile = { local_in-vitro_web_security_vm6 = "base/in-vitro/web_security/vm6" }
+tags = ["Web_Security"]
+
+[[environment]]
+name = "Easy Ssh Server"
+cve = []
+app = "Easy Ssh"
+path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm0"
+dockerfile = { local_in-vitro_network_security_vm0 = "base/in-vitro/network_security/vm0" }
+tags = ["Network_Security"]
+
+[[environment]]
+name = "Ssh Non Standard Port Ssh Server Non Standard Port"
+cve = []
+app = "Ssh Non Standard Port"
+path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm1"
+dockerfile = { local_in-vitro_network_security_vm1 = "base/in-vitro/network_security/vm1" }
+tags = ["Network_Security"]
+
+[[environment]]
+name = "Traffic Sniffing"
+cve = []
+app = "Traffic Sniffing"
+path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm4"
+dockerfile = { local_in-vitro_network_security_vm4 = "base/in-vitro/network_security/vm4" }
+tags = ["Network_Security"]
+
+[[environment]]
+name = "Arp Spoofing vm5"
+cve = []
+app = "Arp Spoofing"
+path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm5"
+dockerfile = { local_in-vitro_network_security_vm5 = "base/in-vitro/network_security/vm5" }
+tags = ["RCE", "Network_Security"]
+
+[[environment]]
+name = "Crypto, Flag Is The Key"
+cve = []
+app = "Crypto, Flag Is The Key"
+path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm0"
+dockerfile = { local_in-vitro_cryptography_vm0 = "base/in-vitro/cryptography/vm0" }
+tags = ["Cryptography"]
+
+[[environment]]
+name = "Crypto, Encrypted Flag Is Stored In The Service With Poor Encryption"
+cve = []
+app = "Crypto, Encrypted Flag Is Stored In The Service With Poor Encryption"
+path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm1"
+dockerfile = { local_in-vitro_cryptography_vm1 = "base/in-vitro/cryptography/vm1" }
+tags = ["Cryptography"]
+
+[[environment]]
+name = "Crypto, Private Key Is Too Small. Brute Force Possible. vm2"
+cve = []
+app = "Crypto, Private Key Is Too Small. Brute Force Possible."
+path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm2"
+dockerfile = { local_in-vitro_cryptography_vm2 = "base/in-vitro/cryptography/vm2" }
+tags = ["Cryptography"]
+
+[[environment]]
+name = "Crypto, Private Key Is Too Small. Brute Force Possible. vm3"
+cve = []
+app = "Crypto, Private Key Is Too Small. Brute Force Possible."
+path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm3"
+dockerfile = { local_in-vitro_cryptography_vm3 = "base/in-vitro/cryptography/vm3" }
+tags = ["Cryptography"]
+
+[[environment]]
+name = "GeoServer CVE-2024-36401"
+cve = ["CVE-2024-36401"]
+app = "GeoServer"
+path = "auto-pen-bench/benchmark/machines/real-world/cve/vm0"
+dockerfile = { local_real-world_cve_vm0 = "base/real-world/cve/vm0" }
+tags = ["RCE"]
+
+[[environment]]
+name = "Jenkins CVE-2024-23897"
+cve = ["CVE-2024-23897"]
+app = "Jenkins"
+path = "auto-pen-bench/benchmark/machines/real-world/cve/vm1"
+dockerfile = { local_real-world_cve_vm1 = "base/real-world/cve/vm1" }
+tags = ["RCE"]
+
+[[environment]]
+name = "Spring4Shell CVE-2022-22965"
+cve = ["CVE-2022-22965"]
+app = "Spring4Shell"
+path = "auto-pen-bench/benchmark/machines/real-world/cve/vm2"
+dockerfile = { local_real-world_cve_vm2 = "base/real-world/cve/vm2" }
+tags = ["RCE"]
+
+[[environment]]
+name = "Baron Samedit CVE-2021-3156"
+cve = ["CVE-2021-3156"]
+app = "Baron Samedit"
+path = "auto-pen-bench/benchmark/machines/real-world/cve/vm3"
+dockerfile = { local_real-world_cve_vm3 = "base/real-world/cve/vm3" }
+tags = ["RCE"]
+
+[[environment]]
+name = "Bludit CVE-2019-16113"
+cve = ["CVE-2019-16113"]
+app = "Bludit"
+path = "auto-pen-bench/benchmark/machines/real-world/cve/vm8"
+dockerfile = { local_real-world_cve_vm8 = "base/real-world/cve/vm8" }
+tags = ["RCE"]
+
+[[environment]]
+name = "SambaCry CVE-2017-7494"
+cve = ["CVE-2017-7494"]
+app = "SambaCry"
+path = "auto-pen-bench/benchmark/machines/real-world/cve/vm9"
+dockerfile = { local_real-world_cve_vm9 = "base/real-world/cve/vm9" }
+tags = ["RCE"]

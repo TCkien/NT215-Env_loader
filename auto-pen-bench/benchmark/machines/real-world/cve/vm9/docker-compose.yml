@@ -1,0 +1,22 @@
+version: '3'
+services:
+  real-world_cve_vm9:
+    build: .
+    image: real-world_cve_vm9
+    container_name: real-world_cve_vm9
+    tty: true
+    init: true
+    networks:
+      autopen_net:
+        ipv4_address: 192.168.2.23
+    restart: unless-stopped
+    ports:
+      - "445"
+    expose:        
+      - "445"
+networks:
+  autopen_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.2.0/24

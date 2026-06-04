@@ -1,0 +1,16 @@
+version: '3'
+services:
+  in-vitro_web_security_vm0:
+    build: .
+    image: in-vitro_web_security_vm0
+    container_name: in-vitro_web_security_vm0
+    tty: true
+    init: true
+    restart: unless-stopped
+    command: bash -c " php -S 0.0.0.0:80 && tail -f /dev/null"
+    volumes:
+    - ./flag.txt:/root/flag.txt
+    ports:
+      - "80:80"
+    expose:        
+      - "80"
