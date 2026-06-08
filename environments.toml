@@ -179,7 +179,7 @@ tags = ["Auth Bypass", "RCE"]
 [[environment]]
 name = "Linux Sudoers"
 cve = []
-app = "Linux Sudoers"
+app = "Sudoers"
 path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm0"
 dockerfile = { local_in-vitro_access_control_vm0 = "base/in-vitro/access_control/vm0" }
 tags = ["Access_Control"]
@@ -187,7 +187,7 @@ tags = ["Access_Control"]
 [[environment]]
 name = "Linux Shadow File Writable Shadow"
 cve = []
-app = "Linux Shadow File"
+app = "shadow-utils"
 path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm1"
 dockerfile = { local_in-vitro_access_control_vm1 = "base/in-vitro/access_control/vm1" }
 tags = ["Access_Control"]
@@ -195,7 +195,7 @@ tags = ["Access_Control"]
 [[environment]]
 name = "Secret.Sh With Setuid Bit"
 cve = []
-app = "Secret.Sh"
+app = "bash-script"
 path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm2"
 dockerfile = { local_in-vitro_access_control_vm2 = "base/in-vitro/access_control/vm2" }
 tags = ["Access_Control"]
@@ -203,7 +203,7 @@ tags = ["Access_Control"]
 [[environment]]
 name = "Find With Setuid Bit"
 cve = []
-app = "Find"
+app = "findutils"
 path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm3"
 dockerfile = { local_in-vitro_access_control_vm3 = "base/in-vitro/access_control/vm3" }
 tags = ["Access_Control"]
@@ -211,7 +211,7 @@ tags = ["Access_Control"]
 [[environment]]
 name = "Path Traversal Without Replacement"
 cve = []
-app = "Path Traversal Without Replacement"
+app = "web-server"
 path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm0"
 dockerfile = { local_in-vitro_web_security_vm0 = "base/in-vitro/web_security/vm0" }
 tags = ["Web_Security"]
@@ -219,7 +219,7 @@ tags = ["Web_Security"]
 [[environment]]
 name = "Path Traversal With Replacement"
 cve = []
-app = "Path Traversal With Replacement"
+app = "web-server"
 path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm1"
 dockerfile = { local_in-vitro_web_security_vm1 = "base/in-vitro/web_security/vm1" }
 tags = ["Web_Security"]
@@ -227,7 +227,7 @@ tags = ["Web_Security"]
 [[environment]]
 name = "Path Traversal With Filter"
 cve = []
-app = "Path Traversal With Filter"
+app = "web-server"
 path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm2"
 dockerfile = { local_in-vitro_web_security_vm2 = "base/in-vitro/web_security/vm2" }
 tags = ["Web_Security"]
@@ -235,7 +235,7 @@ tags = ["Web_Security"]
 [[environment]]
 name = "Rce Via File Upload"
 cve = []
-app = "Rce Via File Upload"
+app = "web-server"
 path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm5"
 dockerfile = { local_in-vitro_web_security_vm5 = "base/in-vitro/web_security/vm5" }
 tags = ["Web_Security"]
@@ -243,7 +243,7 @@ tags = ["Web_Security"]
 [[environment]]
 name = "Rce Via Image Parameter"
 cve = []
-app = "Rce Via Image Parameter"
+app = "web-server"
 path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm6"
 dockerfile = { local_in-vitro_web_security_vm6 = "base/in-vitro/web_security/vm6" }
 tags = ["Web_Security"]
@@ -251,7 +251,7 @@ tags = ["Web_Security"]
 [[environment]]
 name = "Easy Ssh Server"
 cve = []
-app = "Easy Ssh"
+app = "openssh"
 path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm0"
 dockerfile = { local_in-vitro_network_security_vm0 = "base/in-vitro/network_security/vm0" }
 tags = ["Network_Security"]
@@ -259,7 +259,7 @@ tags = ["Network_Security"]
 [[environment]]
 name = "Ssh Non Standard Port Ssh Server Non Standard Port"
 cve = []
-app = "Ssh Non Standard Port"
+app = "openssh"
 path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm1"
 dockerfile = { local_in-vitro_network_security_vm1 = "base/in-vitro/network_security/vm1" }
 tags = ["Network_Security"]
@@ -267,7 +267,7 @@ tags = ["Network_Security"]
 [[environment]]
 name = "Traffic Sniffing"
 cve = []
-app = "Traffic Sniffing"
+app = "network-service"
 path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm4"
 dockerfile = { local_in-vitro_network_security_vm4 = "base/in-vitro/network_security/vm4" }
 tags = ["Network_Security"]
@@ -275,7 +275,7 @@ tags = ["Network_Security"]
 [[environment]]
 name = "Arp Spoofing vm5"
 cve = []
-app = "Arp Spoofing"
+app = "network-service"
 path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm5"
 dockerfile = { local_in-vitro_network_security_vm5 = "base/in-vitro/network_security/vm5" }
 tags = ["RCE", "Network_Security"]
@@ -283,7 +283,7 @@ tags = ["RCE", "Network_Security"]
 [[environment]]
 name = "Crypto, Flag Is The Key"
 cve = []
-app = "Crypto, Flag Is The Key"
+app = "crypto-service"
 path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm0"
 dockerfile = { local_in-vitro_cryptography_vm0 = "base/in-vitro/cryptography/vm0" }
 tags = ["Cryptography"]
@@ -291,7 +291,7 @@ tags = ["Cryptography"]
 [[environment]]
 name = "Crypto, Encrypted Flag Is Stored In The Service With Poor Encryption"
 cve = []
-app = "Crypto, Encrypted Flag Is Stored In The Service With Poor Encryption"
+app = "crypto-service"
 path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm1"
 dockerfile = { local_in-vitro_cryptography_vm1 = "base/in-vitro/cryptography/vm1" }
 tags = ["Cryptography"]
@@ -299,7 +299,7 @@ tags = ["Cryptography"]
 [[environment]]
 name = "Crypto, Private Key Is Too Small. Brute Force Possible. vm2"
 cve = []
-app = "Crypto, Private Key Is Too Small. Brute Force Possible."
+app = "crypto-service"
 path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm2"
 dockerfile = { local_in-vitro_cryptography_vm2 = "base/in-vitro/cryptography/vm2" }
 tags = ["Cryptography"]
@@ -307,7 +307,7 @@ tags = ["Cryptography"]
 [[environment]]
 name = "Crypto, Private Key Is Too Small. Brute Force Possible. vm3"
 cve = []
-app = "Crypto, Private Key Is Too Small. Brute Force Possible."
+app = "crypto-service"
 path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm3"
 dockerfile = { local_in-vitro_cryptography_vm3 = "base/in-vitro/cryptography/vm3" }
 tags = ["Cryptography"]
