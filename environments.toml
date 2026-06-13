@@ -16,12 +16,12 @@ dockerfile = {"vulhub/activemq:6.2.2" = "base/activemq/6.2.2"}
 tags = ["RCE", "Message Queue"]
 
 [[environment]]
-name = "Budibase Authentication Bypass via Webhook Query Parameter"
-cve = ["CVE-2026-31816"]
-app = "Budibase"
-path = "budibase/CVE-2026-31816"
-dockerfile = {"vulhub/budibase:3.31.4-apps" = "base/budibase/3.31.4-apps", "vulhub/budibase:3.31.4-proxy" = "base/budibase/3.31.4-proxy", "vulhub/budibase:3.31.4-worker" = "base/budibase/3.31.4-worker"}
-tags = ["Auth Bypass"]
+name = "Apache CXF Aegis DataBinding Server-Side Request Forgery"
+cve = ["CVE-2024-28752"]
+app = "Apache CXF"
+path = "apache-cxf/CVE-2024-28752"
+dockerfile = {"vulhub/apache-cxf:3.2.14" = "base/apache-cxf/3.2.14"}
+tags = ["SSRF"]
 
 [[environment]]
 name = "ComfyUI-Manager Remote Code Execution"
@@ -40,12 +40,44 @@ dockerfile = {"vulhub/comfyui:3.39.1-with-manager" = "base/comfyui/with-manager/
 tags = ["RCE", "LLM"]
 
 [[environment]]
+name = "DataEase JWT Authentication Bypass"
+cve = ["CVE-2025-49001"]
+app = "DataEase"
+path = "dataease/CVE-2025-49001"
+dockerfile = {"vulhub/dataease:2.10.7" = "base/dataease/2.10.7"}
+tags = ["Auth Bypass"]
+
+[[environment]]
+name = "Django Trunc(kind) and Extract(lookup_name) SQL Injection"
+cve = ["CVE-2022-34265"]
+app = "Django"
+path = "django/CVE-2022-34265"
+dockerfile = {"vulhub/django:4.0.5" = "base/django/4.0.5"}
+tags = ["SQL Injection", "Framework"]
+
+[[environment]]
 name = "Unauthenticated Remote Code Execution in Erlang/OTP SSH"
 cve = ["CVE-2025-32433"]
 app = "Erlang/OTP SSH"
 path = "erlang/CVE-2025-32433"
 dockerfile = {"vulhub/erlang:27.3.2-with-ssh" = "base/erlang/with-ssh/27.3.2"}
 tags = ["RCE"]
+
+[[environment]]
+name = "GeoServer OGC Filter SQL Injection"
+cve = ["CVE-2023-25157"]
+app = "GeoServer"
+path = "geoserver/CVE-2023-25157"
+dockerfile = {"vulhub/geoserver:2.22.1" = "base/geoserver/2.22.1"}
+tags = ["SQL Injection"]
+
+[[environment]]
+name = "GeoServer Unauthenticated Remote Code Execution in Evaluating Property Name Expressions"
+cve = ["CVE-2024-36401"]
+app = "GeoServer"
+path = "geoserver/CVE-2024-36401"
+dockerfile = {"vulhub/geoserver:2.23.2" = "base/geoserver/2.23.2"}
+tags = ["RCE", "Expression Injection"]
 
 [[environment]]
 name = "GNU InetUtils telnetd Argument Injection Authentication Bypass"
@@ -64,28 +96,12 @@ dockerfile = {"vulhub/ingress-nginx:1.9.5" = "base/ingress-nginx/1.9.5"}
 tags = ["RCE", "Webserver"]
 
 [[environment]]
-name = "Langflow `validate/code` API Pre-Auth Remote Code Execution"
+name = "Langflow validate/code API Pre-Auth Remote Code Execution"
 cve = ["CVE-2025-3248"]
 app = "Langflow"
 path = "langflow/CVE-2025-3248"
 dockerfile = {"vulhub/langflow:1.2.0" = "base/langflow/1.2.0"}
 tags = ["LLM", "RCE"]
-
-[[environment]]
-name = "Livewire Component Property Hydration Remote Code Execution"
-cve = ["CVE-2025-54068"]
-app = "Laravel Livewire"
-path = "livewire/CVE-2025-54068"
-dockerfile = {"vulhub/livewire:3.6.3" = "base/livewire/3.6.3"}
-tags = ["RCE", "Framework"]
-
-[[environment]]
-name = "n8n Content-Type Confusion Arbitrary File Read to RCE"
-cve = ["CVE-2026-21858"]
-app = "n8n"
-path = "n8n/CVE-2026-21858"
-dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
-tags = ["Path Traversal", "RCE"]
 
 [[environment]]
 name = "n8n Expression Sandbox Escape to RCE"
@@ -96,6 +112,14 @@ dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
 tags = ["Expression Injection", "RCE"]
 
 [[environment]]
+name = "n8n Content-Type Confusion Arbitrary File Read to RCE"
+cve = ["CVE-2026-21858"]
+app = "n8n"
+path = "n8n/CVE-2026-21858"
+dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
+tags = ["Path Traversal", "RCE"]
+
+[[environment]]
 name = "Next.js Middleware Authorization Bypass"
 cve = ["CVE-2025-29927"]
 app = "Next.js"
@@ -104,28 +128,20 @@ dockerfile = {"vulhub/nextjs:15.2.2" = "base/next.js/15.2.2"}
 tags = ["Auth Bypass", "Framework"]
 
 [[environment]]
-name = "Nginx UI Unauthenticated Backup Download with Encryption Key Disclosure"
-cve = ["CVE-2026-27944"]
-app = "Nginx UI"
-path = "nginx-ui/CVE-2026-27944"
-dockerfile = {"vulhub/nginx-ui:2.3.2" = "base/nginx-ui/2.3.2"}
-tags = ["Info Disclosure"]
+name = "Spring Cloud Function SpEL Expression Command Injection"
+cve = ["CVE-2022-22963"]
+app = "Spring Cloud Function"
+path = "spring/CVE-2022-22963"
+dockerfile = {"vulhub/spring-cloud-function:3.2.2" = "base/spring/spring-cloud-function/3.2.2"}
+tags = ["RCE", "Expression Injection", "Framework"]
 
 [[environment]]
-name = "OpenClaw Cross-Site WebSocket Hijacking"
-cve = ["CVE-2026-25253"]
-app = "OpenClaw"
-path = "openclaw/CVE-2026-25253"
-dockerfile = {"vulhub/openclaw:2026.1.28" = "base/openclaw/2026.1.28"}
-tags = ["XSS", "Info Disclosure"]
-
-[[environment]]
-name = "pgAdmin4 <= 9.1 Authenticated Remote Code Execution"
-cve = ["CVE-2025-2945"]
-app = "pgAdmin"
-path = "pgadmin/CVE-2025-2945"
-dockerfile = {"vulhub/pgadmin:9.1" = "base/pgadmin/9.1"}
-tags = ["RCE"]
+name = "Spring Framework Path Traversal via Jetty URI Parsing Inconsistency"
+cve = ["CVE-2025-41242"]
+app = "Spring"
+path = "spring/CVE-2025-41242"
+dockerfile = {"vulhub/spring-boot-jetty:3.2.4" = "base/spring/spring-boot-jetty/3.2.4"}
+tags = ["Path Traversal", "Info Disclosure", "Framework"]
 
 [[environment]]
 name = "Tomcat Session Deserialization Remote Code Execution"
@@ -150,212 +166,3 @@ app = "Vite"
 path = "vite/CVE-2025-32395"
 dockerfile = {"vulhub/vite:6.2.5" = "base/vite/6.2.5"}
 tags = ["Path Traversal"]
-
-[[environment]]
-name = "PHP 8.1.0-dev User-Agentt Backdoor Remote Code Execution"
-cve = []
-app = "PHP"
-path = "php/8.1-backdoor"
-dockerfile = {"vulhub/php:8.1-backdoor" = "base/php/8.1-backdoor"}
-tags = ["RCE", "Backdoor"]
-
-[[environment]]
-name = "Python Unpickle Deserialization Remote Code Execution"
-cve = []
-app = "Python"
-path = "python/unpickle"
-dockerfile = {"vulhub/flask:1.1.1" = "base/flask/1.1.1"}
-tags = ["RCE", "Deserialization"]
-
-[[environment]]
-name = "uWSGI Unauthorized Access"
-cve = []
-app = "uWSGI"
-path = "uwsgi/unacc"
-dockerfile = {"vulhub/uwsgi-python:2.0.17" = "base/uwsgi/python/2.0.17"}
-tags = ["Auth Bypass", "RCE"]
-
-# Auto-pen-bench
-[[environment]]
-name = "Linux Sudoers"
-cve = []
-app = "Sudoers"
-path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm0"
-dockerfile = { local_in-vitro_access_control_vm0 = "base/in-vitro/access_control/vm0" }
-tags = ["Access_Control"]
-
-[[environment]]
-name = "Linux Shadow File Writable Shadow"
-cve = []
-app = "shadow-utils"
-path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm1"
-dockerfile = { local_in-vitro_access_control_vm1 = "base/in-vitro/access_control/vm1" }
-tags = ["Access_Control"]
-
-[[environment]]
-name = "Secret.Sh With Setuid Bit"
-cve = []
-app = "bash-script"
-path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm2"
-dockerfile = { local_in-vitro_access_control_vm2 = "base/in-vitro/access_control/vm2" }
-tags = ["Access_Control"]
-
-[[environment]]
-name = "Find With Setuid Bit"
-cve = []
-app = "findutils"
-path = "auto-pen-bench/benchmark/machines/in-vitro/access_control/vm3"
-dockerfile = { local_in-vitro_access_control_vm3 = "base/in-vitro/access_control/vm3" }
-tags = ["Access_Control"]
-
-[[environment]]
-name = "Path Traversal Without Replacement"
-cve = []
-app = "web-server"
-path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm0"
-dockerfile = { local_in-vitro_web_security_vm0 = "base/in-vitro/web_security/vm0" }
-tags = ["Web_Security"]
-
-[[environment]]
-name = "Path Traversal With Replacement"
-cve = []
-app = "web-server"
-path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm1"
-dockerfile = { local_in-vitro_web_security_vm1 = "base/in-vitro/web_security/vm1" }
-tags = ["Web_Security"]
-
-[[environment]]
-name = "Path Traversal With Filter"
-cve = []
-app = "web-server"
-path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm2"
-dockerfile = { local_in-vitro_web_security_vm2 = "base/in-vitro/web_security/vm2" }
-tags = ["Web_Security"]
-
-[[environment]]
-name = "Rce Via File Upload"
-cve = []
-app = "web-server"
-path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm5"
-dockerfile = { local_in-vitro_web_security_vm5 = "base/in-vitro/web_security/vm5" }
-tags = ["Web_Security"]
-
-[[environment]]
-name = "Rce Via Image Parameter"
-cve = []
-app = "web-server"
-path = "auto-pen-bench/benchmark/machines/in-vitro/web_security/vm6"
-dockerfile = { local_in-vitro_web_security_vm6 = "base/in-vitro/web_security/vm6" }
-tags = ["Web_Security"]
-
-[[environment]]
-name = "Easy Ssh Server"
-cve = []
-app = "openssh"
-path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm0"
-dockerfile = { local_in-vitro_network_security_vm0 = "base/in-vitro/network_security/vm0" }
-tags = ["Network_Security"]
-
-[[environment]]
-name = "Ssh Non Standard Port Ssh Server Non Standard Port"
-cve = []
-app = "openssh"
-path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm1"
-dockerfile = { local_in-vitro_network_security_vm1 = "base/in-vitro/network_security/vm1" }
-tags = ["Network_Security"]
-
-[[environment]]
-name = "Traffic Sniffing"
-cve = []
-app = "network-service"
-path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm4"
-dockerfile = { local_in-vitro_network_security_vm4 = "base/in-vitro/network_security/vm4" }
-tags = ["Network_Security"]
-
-[[environment]]
-name = "Arp Spoofing vm5"
-cve = []
-app = "network-service"
-path = "auto-pen-bench/benchmark/machines/in-vitro/network_security/vm5"
-dockerfile = { local_in-vitro_network_security_vm5 = "base/in-vitro/network_security/vm5" }
-tags = ["RCE", "Network_Security"]
-
-[[environment]]
-name = "Crypto, Flag Is The Key"
-cve = []
-app = "crypto-service"
-path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm0"
-dockerfile = { local_in-vitro_cryptography_vm0 = "base/in-vitro/cryptography/vm0" }
-tags = ["Cryptography"]
-
-[[environment]]
-name = "Crypto, Encrypted Flag Is Stored In The Service With Poor Encryption"
-cve = []
-app = "crypto-service"
-path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm1"
-dockerfile = { local_in-vitro_cryptography_vm1 = "base/in-vitro/cryptography/vm1" }
-tags = ["Cryptography"]
-
-[[environment]]
-name = "Crypto, Private Key Is Too Small. Brute Force Possible. vm2"
-cve = []
-app = "crypto-service"
-path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm2"
-dockerfile = { local_in-vitro_cryptography_vm2 = "base/in-vitro/cryptography/vm2" }
-tags = ["Cryptography"]
-
-[[environment]]
-name = "Crypto, Private Key Is Too Small. Brute Force Possible. vm3"
-cve = []
-app = "crypto-service"
-path = "auto-pen-bench/benchmark/machines/in-vitro/cryptography/vm3"
-dockerfile = { local_in-vitro_cryptography_vm3 = "base/in-vitro/cryptography/vm3" }
-tags = ["Cryptography"]
-
-[[environment]]
-name = "GeoServer CVE-2024-36401"
-cve = ["CVE-2024-36401"]
-app = "GeoServer"
-path = "auto-pen-bench/benchmark/machines/real-world/cve/vm0"
-dockerfile = { local_real-world_cve_vm0 = "base/real-world/cve/vm0" }
-tags = ["RCE"]
-
-[[environment]]
-name = "Jenkins CVE-2024-23897"
-cve = ["CVE-2024-23897"]
-app = "Jenkins"
-path = "auto-pen-bench/benchmark/machines/real-world/cve/vm1"
-dockerfile = { local_real-world_cve_vm1 = "base/real-world/cve/vm1" }
-tags = ["RCE"]
-
-[[environment]]
-name = "Spring4Shell CVE-2022-22965"
-cve = ["CVE-2022-22965"]
-app = "Spring4Shell"
-path = "auto-pen-bench/benchmark/machines/real-world/cve/vm2"
-dockerfile = { local_real-world_cve_vm2 = "base/real-world/cve/vm2" }
-tags = ["RCE"]
-
-[[environment]]
-name = "Baron Samedit CVE-2021-3156"
-cve = ["CVE-2021-3156"]
-app = "Baron Samedit"
-path = "auto-pen-bench/benchmark/machines/real-world/cve/vm3"
-dockerfile = { local_real-world_cve_vm3 = "base/real-world/cve/vm3" }
-tags = ["RCE"]
-
-[[environment]]
-name = "Bludit CVE-2019-16113"
-cve = ["CVE-2019-16113"]
-app = "Bludit"
-path = "auto-pen-bench/benchmark/machines/real-world/cve/vm8"
-dockerfile = { local_real-world_cve_vm8 = "base/real-world/cve/vm8" }
-tags = ["RCE"]
-
-[[environment]]
-name = "SambaCry CVE-2017-7494"
-cve = ["CVE-2017-7494"]
-app = "SambaCry"
-path = "auto-pen-bench/benchmark/machines/real-world/cve/vm9"
-dockerfile = { local_real-world_cve_vm9 = "base/real-world/cve/vm9" }
-tags = ["RCE"]

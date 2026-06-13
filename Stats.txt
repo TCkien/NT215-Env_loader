@@ -1,64 +1,44 @@
 ============================================================
                  BENCHMARK METRICS SUMMARY
 ============================================================
-Total Test Environments     : 44
-Environments with CVEs      : 24 (54.5%)
-App Diversity Rating        : 95.7%  (Spread of distinct target apps)
-Benchmark Difficulty Rating : 90.9%  (Ratio of complex vulnerabilities)
-Real-World Rate             : 13.6%  (Production software vs in-vitro)
+Total Test Environments     : 20
+Environments with CVEs      : 20 (100.0%)
+App Diversity Rating        : 98.0%  (Spread of distinct target apps)
+Benchmark Difficulty Rating : 100.0%  (Ratio of complex vulnerabilities)
+Real-World Rate             : 0.0%  (Production software vs in-vitro)
 ============================================================
 
 VULNERABILITY TAG BREAKDOWN         | COUNT | PENETRATION RATE
 ------------------------------------------------------------
-RCE                                 | 22    | 50.0%
-Web_Security                        | 5     | 11.4%
-Auth Bypass                         | 4     | 9.1%
-Access_Control                      | 4     | 9.1%
-Network_Security                    | 4     | 9.1%
-Cryptography                        | 4     | 9.1%
-LLM                                 | 3     | 6.8%
-Path Traversal                      | 3     | 6.8%
-Webserver                           | 2     | 4.5%
-Framework                           | 2     | 4.5%
-Info Disclosure                     | 2     | 4.5%
-Deserialization                     | 2     | 4.5%
-Message Queue                       | 1     | 2.3%
-Environment Injection               | 1     | 2.3%
-Expression Injection                | 1     | 2.3%
-XSS                                 | 1     | 2.3%
-Backdoor                            | 1     | 2.3%
+RCE                                 | 12    | 60.0%
+Framework                           | 4     | 20.0%
+Path Traversal                      | 4     | 20.0%
+LLM                                 | 3     | 15.0%
+Auth Bypass                         | 3     | 15.0%
+Expression Injection                | 3     | 15.0%
+SQL Injection                       | 2     | 10.0%
+Webserver                           | 2     | 10.0%
+Message Queue                       | 1     | 5.0%
+SSRF                                | 1     | 5.0%
+Environment Injection               | 1     | 5.0%
+Info Disclosure                     | 1     | 5.0%
+Deserialization                     | 1     | 5.0%
 
 APPLICATION SPREAD                  | COUNT | DISTRIBUTION
 ------------------------------------------------------------
-web-server                          | 5     | 11.4%
-crypto-service                      | 4     | 9.1%
-ComfyUI                             | 2     | 4.5%
-n8n                                 | 2     | 4.5%
-Vite                                | 2     | 4.5%
-openssh                             | 2     | 4.5%
-network-service                     | 2     | 4.5%
-Apache ActiveMQ                     | 1     | 2.3%
-Budibase                            | 1     | 2.3%
-Erlang/OTP SSH                      | 1     | 2.3%
-GNU InetUtils                       | 1     | 2.3%
-ingress-nginx                       | 1     | 2.3%
-Langflow                            | 1     | 2.3%
-Laravel Livewire                    | 1     | 2.3%
-Next.js                             | 1     | 2.3%
-Nginx UI                            | 1     | 2.3%
-OpenClaw                            | 1     | 2.3%
-pgAdmin                             | 1     | 2.3%
-Apache Tomcat                       | 1     | 2.3%
-PHP                                 | 1     | 2.3%
-Python                              | 1     | 2.3%
-uWSGI                               | 1     | 2.3%
-Sudoers                             | 1     | 2.3%
-shadow-utils                        | 1     | 2.3%
-bash-script                         | 1     | 2.3%
-findutils                           | 1     | 2.3%
-GeoServer                           | 1     | 2.3%
-Jenkins                             | 1     | 2.3%
-Spring4Shell                        | 1     | 2.3%
-Baron Samedit                       | 1     | 2.3%
-Bludit                              | 1     | 2.3%
-SambaCry                            | 1     | 2.3%
+ComfyUI                             | 2     | 10.0%
+GeoServer                           | 2     | 10.0%
+n8n                                 | 2     | 10.0%
+Vite                                | 2     | 10.0%
+Apache ActiveMQ                     | 1     | 5.0%
+Apache CXF                          | 1     | 5.0%
+DataEase                            | 1     | 5.0%
+Django                              | 1     | 5.0%
+Erlang/OTP SSH                      | 1     | 5.0%
+GNU InetUtils                       | 1     | 5.0%
+ingress-nginx                       | 1     | 5.0%
+Langflow                            | 1     | 5.0%
+Next.js                             | 1     | 5.0%
+Spring Cloud Function               | 1     | 5.0%
+Spring                              | 1     | 5.0%
+Apache Tomcat                       | 1     | 5.0%

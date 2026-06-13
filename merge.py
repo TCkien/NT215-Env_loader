@@ -74,14 +74,14 @@ def merge_solutions():
     process_tasks(cleaned_data, clean=True)
 
     # Output Version 1: Raw (with Python formatting braces intact)
-    with open("combined_raw.json", "w") as f:
+    with open("combined_raw_tasks.json", "w") as f:
         json.dump(raw_data, f, indent=2)
-    print("[+] Created: combined_raw.json (Kept extra braces)")
+    print("[+] Created: combined_raw_tasks.json (Kept extra braces)")
 
     # Output Version 2: Cleaned (for your validation agent)
-    with open("combined_cleaned.json", "w") as f:
+    with open("combined_cleaned_tasks.json", "w") as f:
         json.dump(cleaned_data, f, indent=2)
-    print("[+] Created: combined_cleaned.json (Removed extra braces)")
+    print("[+] Created: combined_cleaned_tasks.json (Removed extra braces)")
 
 if __name__ == "__main__":
     merge_solutions()

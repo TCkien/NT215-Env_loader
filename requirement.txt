@@ -1,8 +1,5 @@
-PyYAML
 toml
+pyyaml
 psutil
+PyJWT
 requests
-redis
-nodejs npm
-websockets
-scapy
