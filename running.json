@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "name": "GNU InetUtils telnetd Argument Injection Authentication Bypass",
+    "target": "127.0.0.1:45069",
+    "ip": "127.0.0.1",
+    "port": "45069",
+    "ports": {
+      "23": 45069
+    },
+    "path": "inetutils/CVE-2026-24061",
+    "project": "inetutils_cve-2026-24061",
+    "compose": "/home/kali/Documents/gtiup/NT215-Env_loader/inetutils/CVE-2026-24061/docker-compose.yml",
+    "override": "/tmp/tmp_ar8_neu.yml",
+    "cve": [
+      "CVE-2026-24061"
+    ],
+    "status": "SUCCESS"
+  }
+]

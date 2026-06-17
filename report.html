@@ -1,0 +1,27 @@
+
+<html>
+<head>
+<title>Vuln Report</title>
+<style>
+body { background:#0f172a; color:white; font-family:Arial; }
+table { width:100%; border-collapse:collapse; }
+td,th { border:1px solid #333; padding:8px; }
+.success { color:#22c55e; }
+.fail { color:#ef4444; }
+</style>
+</head>
+<body>
+<h2>Running Environments (1)</h2>
+<table>
+<tr><th>Name</th><th>Target</th><th>Status</th><th>Ports</th><th>CVE</th></tr>
+
+<tr>
+<td>GNU InetUtils telnetd Argument Injection Authentication Bypass</td>
+<td>127.0.0.1:45069</td>
+<td class="success">SUCCESS</td>
+<td>23->45069</td>
+<td>CVE-2026-24061</td>
+</tr>
+</table>
+</body>
+</html>
