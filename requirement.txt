@@ -3,3 +3,6 @@ pyyaml
 psutil
 PyJWT
 requests
+websockets
+onnxruntime 
+ddddocr

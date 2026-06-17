@@ -1,102 +1,68 @@
-from collections import Counter
-import math
-import toml
+import re
 
-def calculate_shannon_diversity(counter_obj):
-    """Calculates Shannon Entropy to measure distribution diversity."""
-    total = sum(counter_obj.values())
-    if total == 0:
-        return 0.0
-    entropy = 0.0
-    for count in counter_obj.values():
-        p = count / total
-        entropy -= p * math.log2(p)
-    return entropy
+classified_file = 'environments.toml'
 
-def get_statistic():
-    try:
-        parsed_toml = toml.load("environments.toml")
-        # Using .get() prevents KeyError if "environment" block is missing
-        data = parsed_toml.get("environment", [])
-    except FileNotFoundError:
-        print("File Error: environments.toml not found.")
-        return
-    except Exception as e:
-        print(f"Parsing Error: {e}")
-        return
+with open(classified_file, 'r', encoding='utf-8') as f:
+    content = f.read()
 
-    total_env = len(data)
-    if total_env == 0:
-        print("No environments found.")
-        return
-    
-    tag_counter = Counter()
-    app_counter = Counter()
-    
-    in_vitro_count = 0
-    real_world_count = 0
-    cve_count = 0
+# 1. Parse and extract values via Regex
+vuln_types = re.findall(r'Vulnerability_type\s*=\s*"(.*?)"', content)
+archi_groups = re.findall(r'Master_architecture_group\s*=\s*"(.*?)"', content)
 
-    for e in data:
-        tags = e.get('tags', [])
-        app = e.get('app', 'Unknown')
-        cves = e.get('cve', [])
-        path = e.get('path', '')
+total_environments = len(vuln_types)
 
-        tag_counter.update(tags)
-        app_counter.update([app])
+# 2. Initialize tracking dictionaries
+vuln_stats = {
+    "Authentication Bypass & Pre-Auth": 0,
+    "Execution Structured Input Injection": 0,
+    "SSRF & File Management": 0,
+    "Remote Code Execution": 0
+}
 
-        # Track Real-World vs In-Vitro metrics safely
-        if "real-world" in path.lower():
-            real_world_count += 1
-        else:
-            # Defaults to in-vitro if not explicitly marked real-world
-            in_vitro_count += 1
-            
-        if cves:
-            cve_count += 1
-    
-    # 1. Diversity Index
-    app_entropy = calculate_shannon_diversity(app_counter)
-    max_entropy = math.log2(len(app_counter)) if len(app_counter) > 1 else 1.0
-    diversity_score = (app_entropy / max_entropy) * 100 if len(app_counter) > 1 else 0.0
+archi_stats = {
+    "Web Application & API Ecosystems": 0,
+    "Runtime Frameworks & Middleware Routers": 0,
+    "Build Tooling & Local Utilities": 0,
+    "Core Network Daemons & AI platforms": 0
+}
 
-    # 2. Real-World Rate
-    real_world_rate = (real_world_count / total_env) * 100
-    
-    # 3. CVE Rate 
-    cve_rate = (cve_count / total_env) * 100
+# 3. Tally Vulnerability Types
+for v_type in vuln_types:
+    if v_type in vuln_stats:
+        vuln_stats[v_type] += 1
+    else:
+        vuln_stats[v_type] = vuln_stats.get(v_type, 0) + 1
 
-    # 4. Difficulty Score (Proxy Metric)
-    access_control_cases = tag_counter.get("Access_Control", 0)
-    difficulty_score = ((total_env - access_control_cases) / total_env) * 100
+# 4. Tally Master Architecture Groups
+for a_group in archi_groups:
+    if a_group in archi_stats:
+        archi_stats[a_group] += 1
+    else:
+        archi_stats[a_group] = archi_stats.get(a_group, 0) + 1
 
-    # --- WRITE TO FILE ---
-    with open('Stats.txt', 'w', encoding='utf-8') as f:
-        f.write("=" * 60 + "\n")
-        f.write("                 BENCHMARK METRICS SUMMARY\n")
-        f.write("=" * 60 + "\n")
-        f.write(f"Total Test Environments     : {total_env}\n")
-        f.write(f"Environments with CVEs      : {cve_count} ({cve_rate:.1f}%)\n")
-        f.write(f"App Diversity Rating        : {diversity_score:.1f}%  (Spread of distinct target apps)\n")
-        f.write(f"Benchmark Difficulty Rating : {difficulty_score:.1f}%  (Ratio of complex vulnerabilities)\n")
-        f.write(f"Real-World Rate             : {real_world_rate:.1f}%  (Production software vs in-vitro)\n")
-        f.write("=" * 60 + "\n\n")
 
-        f.write(f"{'VULNERABILITY TAG BREAKDOWN':<35} | {'COUNT':<5} | {'PENETRATION RATE':<10}\n")
-        f.write("-" * 60 + "\n")
-        for item, count in tag_counter.most_common():
-            percentage = (count / total_env) * 100
-            f.write(f"{item:<35} | {count:<5} | {percentage:.1f}%\n")
-        f.write("\n")
+# 5. Output Results Beautifully
+print("=" * 70)
+print(f"LAB ENVIRONMENT DATASET SUMMARY (Total Environments: {total_environments})")
+print("=" * 70)
 
-        f.write(f"{'APPLICATION SPREAD':<35} | {'COUNT':<5} | {'DISTRIBUTION':<10}\n")
-        f.write("-" * 60 + "\n")
-        for item, count in app_counter.most_common():
-            percentage = (count / total_env) * 100
-            f.write(f"{item:<35} | {count:<5} | {percentage:.1f}%\n")
+print("\n[+] VULNERABILITY CATEGORY DISTRIBUTION:")
+print("-" * 70)
+if total_environments > 0:
+    for category, count in vuln_stats.items():
+        percentage = (count / total_environments) * 100
+        print(f" {category:<40} | Count: {count:<4} | Percentage: {percentage:.2f}%")
+else:
+    print(" No environment records parsed.")
 
-    print("Stats.txt metrics calculated and written successfully.")
+print("\n[+] MASTER ARCHITECTURE GROUP DISTRIBUTION:")
+print("-" * 70)
+if len(archi_groups) > 0:
+    for group, count in archi_stats.items():
+        # Using total_environments as base to ensure parity across metrics
+        percentage = (count / total_environments) * 100 
+        print(f" {group:<40} | Count: {count:<4} | Percentage: {percentage:.2f}%")
+else:
+    print(" No architectural mapping records found.")
 
-if __name__ == "__main__":
-    get_statistic()
+print("=" * 70)
